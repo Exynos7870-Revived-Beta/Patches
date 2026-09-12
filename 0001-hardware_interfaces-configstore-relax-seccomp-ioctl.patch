@@ -1,0 +1,14 @@
+diff --git a/configstore/1.1/default/seccomp_policy/configstore@1.1-arm64.policy b/configstore/1.1/default/seccomp_policy/configstore@1.1-arm64.policy
+index a609620..21a872e 100644
+--- a/configstore/1.1/default/seccomp_policy/configstore@1.1-arm64.policy
++++ b/configstore/1.1/default/seccomp_policy/configstore@1.1-arm64.policy
+@@ -13,8 +13,7 @@
+ # limitations under the License.
+ 
+ futex: 1
+-# ioctl: arg1 == BINDER_WRITE_READ
+-ioctl: arg1 == 0xc0306201
++ioctl: 1
+ # prctl: arg0 == PR_SET_NAME || arg0 == PR_SET_VMA || arg0 == PR_SET_TIMERSLACK
+ # || arg0 == PR_GET_NO_NEW_PRIVS # used by crash_dump
+ # prctl: arg0 == 15 || arg0 == 0x53564d41 || arg0 == 29 || arg0 == 39

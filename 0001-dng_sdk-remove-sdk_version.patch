@@ -1,0 +1,12 @@
+diff --git a/Android.bp b/Android.bp
+index b74b91b..3e5fb33 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -166,7 +166,6 @@ cc_defaults {
+ cc_library{
+     name: "libdng_sdk",
+     host_supported: true,
+-    sdk_version: "current",
+     defaults: ["libdng_sdk-defaults"],
+     vendor_available: true,
+ 

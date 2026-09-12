@@ -1,0 +1,26 @@
+diff --git a/src/com/android/phone/CarrierConfigLoader.java b/src/com/android/phone/CarrierConfigLoader.java
+index f71079e..c720a2e 100644
+--- a/src/com/android/phone/CarrierConfigLoader.java
++++ b/src/com/android/phone/CarrierConfigLoader.java
+@@ -1277,7 +1277,7 @@ public class CarrierConfigLoader extends ICarrierConfigLoader.Stub {
+ 
+         // Do not allow shell UID to override the carrier config. This will not impact
+         // the CTS and telephony shell commands as they use different uids
+-        if (TelephonyPermissions.isShell(getCallingUid())) {
++        if (getCallingUid() == Process.SHELL_UID) {
+             throw new SecurityException("overrideConfig cannot be invoked by shell");
+         }
+ 
+diff --git a/src/com/android/phone/PhoneInterfaceManager.java b/src/com/android/phone/PhoneInterfaceManager.java
+index fa24ab8..0079f6c 100755
+--- a/src/com/android/phone/PhoneInterfaceManager.java
++++ b/src/com/android/phone/PhoneInterfaceManager.java
+@@ -8271,7 +8271,7 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
+     public int setAllowedCarriers(CarrierRestrictionRules carrierRestrictionRules) {
+         // Shell has MODIFY_PHONE_STATE permission even without root
+         // But we don't want adb shell to disable carrier restrictions
+-        if (TelephonyPermissions.isShell(Binder.getCallingUid())) {
++        if (Binder.getCallingUid() == Process.SHELL_UID) {
+             throw new SecurityException("setAllowedCarriers cannot be invoked by shell");
+         }
+         enforceModifyPermission();
