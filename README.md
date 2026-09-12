@@ -4,16 +4,17 @@ Collection of platform, framework, and hardware HAL patches required to build an
 
 ## Patches
 
-| Target Repository | Patch File | Description |
+| Target Repository | Patch File | Status / Notes |
 | :--- | :--- | :--- |
-| `external/dng_sdk` | `0001-dng_sdk-remove-sdk_version.patch` | Removes SDK version restriction in DNG SDK build config |
-| `frameworks/base` | `0001-frameworks_base-statusbar-nullcheck-and-tuner-cleanup.patch` | Status bar null checks, tuner cleanup, and suppresses the "Internal problem with your device" dialog by ensuring build consistency returns true |
-| `hardware/interfaces` | `0001-hardware_interfaces-configstore-relax-seccomp-ioctl.patch` | Relaxes seccomp ioctl policy for configstore HAL |
-| `hardware/samsung` | `0001-hardware_samsung-usb-support-microusb-otg-fallback.patch` | Adds Micro-USB OTG fallback support in Samsung USB HAL |
-| `lineage-sdk` | `0001-lineage_sdk-charging_control-nullcheck.patch` | Null safety check in LineageSDK charging control service |
-| `packages/apps/Settings` | `0001-packages_apps_Settings-biometric-checks.patch` | Biometric service availability checks in Settings |
-| `packages/services/Telephony` | `0001-packages_services_Telephony-shell-uid-check.patch` | Shell UID validation in Telephony services |
-| `vendor/lineage` | `0001-vendor_lineage-twrpapp-permissions-and-privapp-log.patch` | Permissions configuration and priv-app whitelist logging for TWRP app |
+| `frameworks/base` | `0001-frameworks_base-statusbar-nullcheck-and-tuner-cleanup.patch` | **Active**: Status bar null checks, tuner cleanup, and suppresses "Internal problem with your device" dialog |
+| `lineage-sdk` | `0001-lineage_sdk-charging_control-nullcheck.patch` | **Active**: Null safety check in LineageSDK charging control service when HAL is absent |
+| `vendor/lineage` | `0001-vendor_lineage-twrpapp-permissions-and-privapp-log.patch` | **Handled in Device Tree**: Configured via `universal7870-common` (`vendor_prop.mk` and `device-common.mk`) |
+| `hardware/interfaces` | `0001-hardware_interfaces-configstore-relax-seccomp-ioctl.patch` | **Handled in Device Tree**: Installed via `universal7870-common/seccomp/configstore@1.1.policy` |
+| `hardware/samsung` | `0001-hardware_samsung-usb-support-microusb-otg-fallback.patch` | **Merged Upstream**: Included in `Exynos7870-Revived-Beta/android_hardware_samsung` (commit `ddcb6d6`) |
+| `packages/apps/Settings` | `0001-packages_apps_Settings-biometric-checks.patch` | **Not Needed**: Required symbols already present in LineageOS-Revived base |
+| `packages/services/Telephony` | `0001-packages_services_Telephony-shell-uid-check.patch` | **Not Needed**: `TelephonyPermissions.isShell()` already present in base |
+| `external/dng_sdk` | `0001-dng_sdk-remove-sdk_version.patch` | **Not Needed**: Not linked by 7870 modules |
+
 
 ## Usage
 
