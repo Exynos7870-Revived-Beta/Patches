@@ -1,31 +1,20 @@
-# Exynos 7870 LineageOS 19.1 Platform Patches
+# Exynos 7870 LineageOS 24.0 (Android 17) Platform Patches
 
-Collection of platform, framework, and hardware HAL patches required to build and run LineageOS 19.1 (Android 12L) on Samsung Exynos 7870 devices.
+Collection of platform, framework, and HAL patches for building **LineageOS 24.0 (Android 17)** on Samsung Exynos 7870 (`3.18.140` ZephyrKernel) in-house under `Exynos7870-Revived-Beta`.
 
-## Patches
+## Patch Categories
 
-| Target Repository | Patch File | Status / Notes |
+| Target Repository | Purpose | Status |
 | :--- | :--- | :--- |
-| `frameworks/base` | `0001-frameworks_base-statusbar-nullcheck-and-tuner-cleanup.patch` | **Active**: Status bar null checks, tuner cleanup, and suppresses "Internal problem with your device" dialog |
-| `lineage-sdk` | `0001-lineage_sdk-charging_control-nullcheck.patch` | **Active**: Null safety check in LineageSDK charging control service when HAL is absent |
-| `vendor/lineage` | `0001-vendor_lineage-twrpapp-permissions-and-privapp-log.patch` | **Handled in Device Tree**: Configured via `universal7870-common` (`vendor_prop.mk` and `device-common.mk`) |
-| `hardware/interfaces` | `0001-hardware_interfaces-configstore-relax-seccomp-ioctl.patch` | **Handled in Device Tree**: Installed via `universal7870-common/seccomp/configstore@1.1.policy` |
-| `hardware/samsung` | `0001-hardware_samsung-usb-support-microusb-otg-fallback.patch` | **Merged Upstream**: Included in `Exynos7870-Revived-Beta/android_hardware_samsung` (commit `ddcb6d6`) |
-| `packages/apps/Settings` | `0001-packages_apps_Settings-biometric-checks.patch` | **Not Needed**: Required symbols already present in LineageOS-Revived base |
-| `packages/services/Telephony` | `0001-packages_services_Telephony-shell-uid-check.patch` | **Not Needed**: `TelephonyPermissions.isShell()` already present in base |
-| `external/dng_sdk` | `0001-dng_sdk-remove-sdk_version.patch` | **Not Needed**: Not linked by 7870 modules |
-
+| `packages/modules/Connectivity` | `NetBpfLoad` / `BpfHandler` 3.18+5.4-eBPF backport compatibility (bypass `isAtLeastKernelVersion` / non-fatal missing 6.x BTF/ringbuf checks) | **Required for A17** |
+| `art` | Fallback if `userfaultfd` is absent (`ro.dalvik.vm.enable_uffd_gc=false` set in `universal7870-common`) | **Handled in Common** |
+| `system/memory/lmkd` | Legacy `vmpressure`/minfree fallback (`ro.lmk.use_psi=false` set in `universal7870-common`) | **Handled in Common** |
+| `frameworks/base` | Status bar null checks & tuner cleanup | **Carried from 19.1** |
+| `lineage-sdk` | Charging control null check when HAL is absent | **Carried from 19.1** |
+| `hardware/samsung` | Micro-USB OTG fallback | **Merged in `Exynos7870-Revived-Beta/android_hardware_samsung`** |
 
 ## Usage
 
-Run `apply_patches.sh` from either this directory or from the root of your Android source tree:
-
 ```bash
-./apply_patches.sh
-```
-
-Or specify the Android source tree path if running elsewhere:
-
-```bash
-ROOT_DIR=/path/to/android-src ./apply_patches.sh
+ROOT_DIR=/path/to/lineage-24.0 ./apply_patches.sh
 ```
